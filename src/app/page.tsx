@@ -18,6 +18,7 @@ import {
   Clock,
   Star,
   ArrowRight,
+  Video,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -371,6 +372,26 @@ export default function ThessVolt() {
             </div>
           </section>
 
+          {/* ── ΘΥΡΟΤΗΛΕΦΩΝΑ BANNER ── */}
+          <section className="py-4 px-4 sm:px-6">
+            <div className="max-w-4xl mx-auto">
+              <a
+                href="/thyrotilefona"
+                className="group flex flex-col sm:flex-row items-center gap-6 bg-white/[0.06] border border-white/10 hover:border-yellow-400/40 rounded-2xl p-7 transition-all"
+              >
+                <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-yellow-400/10 border border-yellow-400/20 flex items-center justify-center">
+                  <Video className="w-8 h-8 text-yellow-400" aria-hidden="true" />
+                </div>
+                <div className="flex-1 text-center sm:text-left">
+                  <p className="text-xs text-yellow-400 font-semibold uppercase tracking-widest mb-1">Θυροτηλέφωνα</p>
+                  <h3 className="text-xl font-bold text-white mb-1">Θυροτηλέφωνα & Θυροτηλεοράσεις</h3>
+                  <p className="text-gray-400 text-sm">Εγκατάσταση, επισκευή και αναβάθμιση σε θυροτηλεόραση, και με WiFi.</p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-yellow-400 group-hover:translate-x-1 transition-transform flex-shrink-0" />
+              </a>
+            </div>
+          </section>
+
           {/* ── ΠΕΡΙΟΧΗ ΕΞΥΠΗΡΕΤΗΣΗΣ ── */}
           <section className="py-14 px-4 sm:px-6 text-center">
             <MapPin className="w-8 h-8 text-yellow-400 mx-auto mb-3" />
@@ -524,6 +545,7 @@ export default function ThessVolt() {
                       <option value="Έξυπνα Συστήματα Ελέγχου">Έξυπνα Συστήματα Ελέγχου</option>
                       <option value="Πιστοποιητικά ΔΕΗ (ΥΔΕ)">Πιστοποιητικά ΔΕΗ (ΥΔΕ)</option>
                       <option value="Σταθμοί Φόρτισης EV">Σταθμοί Φόρτισης EV</option>
+                      <option value="Θυροτηλέφωνα & Θυροτηλεοράσεις">Θυροτηλέφωνα & Θυροτηλεοράσεις</option>
                     </select>
                   </div>
 
