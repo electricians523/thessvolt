@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Phone, ArrowLeft, FileDown } from "lucide-react";
+import { Phone, ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Τιμοκατάλογος Ηλεκτρολόγου Θεσσαλονίκη | ThessVolt",
+  title: "Τιμές Ηλεκτρολόγου Θεσσαλονίκη – Ενδεικτικό Κόστος | ThessVolt",
   description:
-    "Ενδεικτικές τιμές ηλεκτρολογικών εργασιών στη Θεσσαλονίκη: καλωδιώσεις, πρίζες, φωτιστικά, πίνακες, συνδέσεις συσκευών και δίκτυα. Τιμές χωρίς ΦΠΑ.",
+    "Πόσο κοστίζει ένας ηλεκτρολόγος στη Θεσσαλονίκη; Ενδεικτικές τιμές για βλάβες, πιστοποιητικό ΔΕΗ (ΥΔΕ), wall charger EV, θυροτηλεοράσεις, ηλεκτρολογικούς πίνακες και ανακαινίσεις.",
   alternates: { canonical: "https://www.thessvolt.gr/timokatalogos" },
   openGraph: {
-    title: "Τιμοκατάλογος Ηλεκτρολόγου Θεσσαλονίκη | ThessVolt",
+    title: "Τιμές Ηλεκτρολόγου Θεσσαλονίκη – Ενδεικτικό Κόστος | ThessVolt",
     description: "Ενδεικτικές τιμές ηλεκτρολογικών εργασιών στη Θεσσαλονίκη. Τιμές χωρίς ΦΠΑ.",
     url: "https://www.thessvolt.gr/timokatalogos",
     images: [{ url: "https://www.thessvolt.gr/big_logo.png" }],
@@ -16,60 +16,86 @@ export const metadata: Metadata = {
   },
 };
 
-type Row = [string, string];
-
-const sections: { title: string; rows: Row[] }[] = [
+const prices: { title: string; desc: string; price: string; unit?: string; min: number; href?: string }[] = [
   {
-    title: "Καλωδιώσεις",
-    rows: [
-      ["Πέρασμα καλωδίου 3x1.5 ή 3x2.5 με στηρίγματα στον τοίχο", "1,5–2,5 €/μέτρο"],
-      ["Πέρασμα καλωδίου μέσα σε σπιράλ ή σωλήνα", "2,5–3,5 €/μέτρο"],
-      ["Επιπλέον χρέωση για δύσκολες διαδρομές", "+0,5–1 €/μέτρο"],
-    ],
+    title: "Επίσκεψη για βλάβη / διάγνωση",
+    desc: "Έλεγχος και εντοπισμός της βλάβης στον χώρο σας.",
+    price: "40",
+    min: 40,
   },
   {
-    title: "Σημεία / Εγκαταστάσεις",
-    rows: [
-      ["Τοποθέτηση πρίζας / διακόπτη", "10–20 €"],
-      ["Τοποθέτηση φωτιστικού (απλό)", "15–25 €"],
-      ["Τοποθέτηση φωτιστικού (ψευδοροφής / πολυέλαιος)", "30–50 €"],
-      ["Τοποθέτηση ρελέ διαρροής / ασφαλειοδιακόπτη", "20–40 €"],
-      ["Επέκταση γραμμής σε άλλη συσκευή", "40–80 €"],
-    ],
+    title: "Πιστοποιητικό ΔΕΗ (ΥΔΕ)",
+    desc: "Έλεγχος εγκατάστασης και έκδοση Υπεύθυνης Δήλωσης Εγκαταστάτη.",
+    price: "60",
+    min: 60,
+    href: "/pistopoiitiko-dei",
   },
   {
-    title: "Συνδέσεις / Πίνακας",
-    rows: [
-      ["Άνοιγμα πίνακα & σύνδεση γραμμής", "20–40 €"],
-      ["Τοποθέτηση νέας γραμμής στον πίνακα με ασφαλειοδιακόπτη", "40–60 €"],
-      ["Μικρή ανακαίνιση πίνακα", "60–120 €"],
-    ],
+    title: "Εγκατάσταση wall charger EV",
+    desc: "Εγκατάσταση σταθμού φόρτισης ηλεκτρικού αυτοκινήτου σε οικία ή επιχείρηση.",
+    price: "500",
+    min: 500,
+    href: "/ev-charging",
   },
   {
-    title: "Ειδικές περιπτώσεις",
-    rows: [
-      ["Σύνδεση γκαραζόπορτας / μοτέρ ρολού", "50–80 €"],
-      ["Σύνδεση θερμοσίφωνα / κουζίνας", "40–60 €"],
-      ["Εγκατάσταση κουτιού παροχής σε αυλή / εξωτερικό χώρο", "60–100 €"],
-    ],
+    title: "Θυροτηλεόραση μονοκατοικίας",
+    desc: "Πλήρης εγκατάσταση, μαζί με τα υλικά.",
+    price: "200",
+    min: 200,
+    href: "/thyrotilefona",
   },
   {
-    title: "Δικτυακές Εγκαταστάσεις",
-    rows: [
-      ["Πέρασμα καλωδίου δικτύου (Cat5e/Cat6)", "1,5–2,5 €/μέτρο"],
-      ["Τερματισμός καλωδίου σε πρίζα RJ45 ή patch panel", "5–10 €/τεμάχιο"],
-      ["Τοποθέτηση πρίζας δικτύου", "10–15 €"],
-      ["Τοποθέτηση & σύνδεση switch / router / access point", "15–30 €"],
-      ["Τοποθέτηση σε rack 10\"/19\"", "30–60 €"],
-      ["Βαθμονόμηση & έλεγχος καλωδίων", "20–40 €"],
-      ["Επέκταση δικτύου με repeater / mesh", "20–40 €/σημείο"],
-    ],
+    title: "Θυροτηλέφωνο πολυκατοικίας",
+    desc: "Εγκατάσταση ή αντικατάσταση σε πολυκατοικία, μαζί με τα υλικά.",
+    price: "70",
+    unit: "ανά διαμέρισμα",
+    min: 70,
+    href: "/thyrotilefona",
+  },
+  {
+    title: "Αντικατάσταση ηλεκτρολογικού πίνακα",
+    desc: "Νέος πίνακας με ασφαλειοδιακόπτες και ρελέ διαρροής.",
+    price: "250",
+    min: 250,
+  },
+  {
+    title: "Ηλεκτρολογική ανακαίνιση διαμερίσματος",
+    desc: "Νέα ηλεκτρολογική εγκατάσταση σε ανακαίνιση κατοικίας.",
+    price: "40",
+    unit: "ανά τ.μ.",
+    min: 40,
   },
 ];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: "Ενδεικτικές τιμές ηλεκτρολογικών εργασιών – ThessVolt Θεσσαλονίκη",
+  itemListElement: prices.map((p) => ({
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      name: p.title,
+      description: p.desc,
+      areaServed: "Θεσσαλονίκη",
+      provider: { "@id": "https://www.thessvolt.gr/#business" },
+    },
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: p.min,
+      priceCurrency: "EUR",
+      valueAddedTaxIncluded: false,
+    },
+  })),
+};
 
 export default function TimokatalogosPage() {
   return (
     <div className="min-h-screen text-white bg-[#033941] relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div
         className="absolute inset-0 z-0 opacity-[0.03]"
         style={{
@@ -128,57 +154,52 @@ export default function TimokatalogosPage() {
         {/* ── TITLE ── */}
         <section className="py-10 px-6 text-center max-w-3xl mx-auto">
           <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-4">
-            <span className="text-yellow-400">Τιμοκατάλογος</span> Ηλεκτρολογικών Εργασιών
+            Πόσο κοστίζει ένας <span className="text-yellow-400">ηλεκτρολόγος</span> στη Θεσσαλονίκη;
           </h1>
           <p className="text-gray-300">
-            Ενδεικτικές τιμές εργασίας για τη Θεσσαλονίκη. Η τελική τιμή εξαρτάται από τον χώρο
-            και τα υλικά, και δίνεται μετά από αυτοψία. Στις τιμές δεν περιλαμβάνεται ΦΠΑ.
+            Ενδεικτικές τιμές για τις πιο συχνές εργασίες. Κάθε χώρος είναι διαφορετικός, γι&apos; αυτό
+            η ακριβής τιμή δίνεται μετά από αυτοψία, χωρίς δέσμευση.
           </p>
         </section>
 
-        {/* ── TABLES ── */}
+        {/* ── PRICES ── */}
         <section className="px-4 sm:px-6 pb-6">
-          <div className="max-w-4xl mx-auto space-y-6">
-            {sections.map((sec) => (
-              <div key={sec.title} className="bg-white/[0.05] border border-white/10 rounded-2xl overflow-hidden">
-                <h2 className="bg-yellow-400 text-[#033941] font-bold px-5 py-3">{sec.title}</h2>
-                <table className="w-full text-sm">
-                  <thead className="sr-only">
-                    <tr>
-                      <th>Περιγραφή εργασίας</th>
-                      <th>Τιμή</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sec.rows.map(([desc, price]) => (
-                      <tr key={desc} className="border-t border-white/10">
-                        <td className="px-5 py-3 text-gray-200">{desc}</td>
-                        <td className="px-5 py-3 text-right font-semibold text-yellow-300 whitespace-nowrap">{price}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ))}
-            <p className="text-xs text-gray-400 text-center">
-              Οι τιμές αφορούν μόνο την εργασία. Στις τιμές δεν περιλαμβάνεται ΦΠΑ.
-            </p>
-            <div className="text-center">
-              <a
-                href="/ThessVolt_Timokatalogos.pdf"
-                download
-                className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-yellow-400 underline"
-              >
-                <FileDown className="w-4 h-4" />
-                Κατεβάστε τον τιμοκατάλογο σε PDF
-              </a>
-            </div>
+          <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {prices.map((p) => {
+              const inner = (
+                <>
+                  <div className="flex-1">
+                    <h2 className="font-semibold text-white mb-1">{p.title}</h2>
+                    <p className="text-sm text-gray-400">{p.desc}</p>
+                  </div>
+                  <div className="text-right flex-shrink-0">
+                    <p className="text-xs text-gray-400">από</p>
+                    <p className="text-2xl font-bold text-yellow-400 whitespace-nowrap">{p.price} €</p>
+                    {p.unit && <p className="text-xs text-gray-400">{p.unit}</p>}
+                  </div>
+                </>
+              );
+              const cls =
+                "flex items-start gap-4 bg-white/[0.06] border border-white/10 rounded-2xl p-5 transition-colors";
+              return p.href ? (
+                <a key={p.title} href={p.href} className={`${cls} hover:border-yellow-400/40`}>
+                  {inner}
+                </a>
+              ) : (
+                <div key={p.title} className={cls}>
+                  {inner}
+                </div>
+              );
+            })}
           </div>
+          <p className="max-w-4xl mx-auto text-xs text-gray-400 text-center mt-5">
+            Οι τιμές είναι ενδεικτικές, εξαρτώνται από τον χώρο και τα υλικά, και δεν περιλαμβάνουν ΦΠΑ.
+          </p>
         </section>
 
         {/* ── CTA ── */}
         <section className="mx-4 sm:mx-6 my-10 rounded-2xl bg-white text-[#033941] py-12 px-6 text-center">
-          <h2 className="text-2xl font-bold mb-1">Θέλετε ακριβή τιμή;</h2>
+          <h2 className="text-2xl font-bold mb-1">Θέλετε ακριβή τιμή για τη δική σας δουλειά;</h2>
           <p className="text-gray-500 text-sm mb-6">Καλέστε μας για προσφορά χωρίς δέσμευση, σε όλη τη Θεσσαλονίκη</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a

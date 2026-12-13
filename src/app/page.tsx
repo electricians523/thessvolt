@@ -411,21 +411,16 @@ export default function ThessVolt() {
           <section className="py-6 px-4 sm:px-6 text-center">
             <div className="max-w-md mx-auto bg-white/[0.04] border border-white/10 rounded-2xl p-8">
               <span className="text-3xl block mb-4">📋</span>
-              <h2 className="text-xl font-bold text-yellow-400 mb-2">Τιμοκατάλογος</h2>
+              <h2 className="text-xl font-bold text-yellow-400 mb-2">Ενδεικτικές Τιμές</h2>
               <p className="text-gray-400 text-sm mb-6">
-                Κατεβάστε τον ενδεικτικό μας τιμοκατάλογο σε PDF με όλες τις υπηρεσίες.
+                Δείτε πόσο κοστίζουν οι πιο συχνές ηλεκτρολογικές εργασίες.
               </p>
               <Button
                 className="bg-yellow-400 text-[#033941] hover:bg-yellow-300 font-bold w-full rounded-xl"
                 asChild
               >
-                <a href="/ThessVolt_Timokatalogos.pdf" download target="_blank" rel="noopener noreferrer">
-                  Κατεβάστε το PDF
-                </a>
+                <a href="/timokatalogos">Δείτε τις τιμές</a>
               </Button>
-              <a href="/timokatalogos" className="block mt-4 text-sm text-yellow-400 underline hover:text-yellow-300">
-                Δείτε τις τιμές online
-              </a>
             </div>
           </section>
 
