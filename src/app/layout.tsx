@@ -112,10 +112,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Electrician",
+              "@id": "https://www.thessvolt.gr/#business",
               name: "ThessVolt",
+              description:
+                "Ομάδα αδειούχων ηλεκτρολόγων στη Θεσσαλονίκη: ηλεκτρολογικές βλάβες, εγκαταστάσεις, πίνακες, πιστοποιητικά ΔΕΗ (ΥΔΕ), σταθμοί φόρτισης EV, θυροτηλέφωνα, κάμερες και δίκτυα.",
               url: "https://www.thessvolt.gr/",
+              logo: "https://www.thessvolt.gr/big_logo.png",
+              image: "https://www.thessvolt.gr/big_logo.png",
               telephone: "+30 698 275 2398",
-              areaServed: "Θεσσαλονίκη",
+              email: "thessvolt@gmail.com",
+              priceRange: "€€",
+              currenciesAccepted: "EUR",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Θεσσαλονίκη",
+                addressRegion: "Κεντρική Μακεδονία",
+                addressCountry: "GR",
+              },
+              contactPoint: [
+                { "@type": "ContactPoint", telephone: "+30 698 275 2398", contactType: "customer service", availableLanguage: ["el", "en"] },
+                { "@type": "ContactPoint", telephone: "+30 698 114 9233", contactType: "customer service", availableLanguage: ["el"] },
+              ],
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                  opens: "08:00",
+                  closes: "20:00",
+                },
+              ],
+              areaServed: [
+                "Θεσσαλονίκη", "Καλαμαριά", "Πυλαία", "Πανόραμα", "Συκιές", "Νεάπολη",
+                "Εύοσμος", "Σταυρούπολη", "Πολίχνη", "Αμπελόκηποι", "Μενεμένη", "Ωραιόκαστρο",
+                "Θέρμη", "Περαία", "Καλοχώρι",
+              ].map((name) => ({ "@type": "Place", name })),
+              sameAs: ["https://g.co/kgs/3dbLYwo"],
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Ηλεκτρολογικές Υπηρεσίες",
+                itemListElement: [
+                  ["Ηλεκτρολογικές βλάβες", "https://www.thessvolt.gr/"],
+                  ["Πρίζες, διακόπτες και φωτιστικά", "https://www.thessvolt.gr/"],
+                  ["Ηλεκτρολογικοί πίνακες", "https://www.thessvolt.gr/"],
+                  ["Πιστοποιητικά ΔΕΗ (ΥΔΕ)", "https://www.thessvolt.gr/pistopoiitiko-dei"],
+                  ["Εγκατάσταση σταθμών φόρτισης EV", "https://www.thessvolt.gr/ev-charging"],
+                  ["Θυροτηλέφωνα και θυροτηλεοράσεις", "https://www.thessvolt.gr/thyrotilefona"],
+                  ["Κάμερες και συναγερμοί", "https://www.thessvolt.gr/"],
+                  ["Δικτυώσεις και WiFi", "https://www.thessvolt.gr/"],
+                ].map(([name, url]) => ({
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name, url, areaServed: "Θεσσαλονίκη" },
+                })),
+              },
             }),
           }}
         />

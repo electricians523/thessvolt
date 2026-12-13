@@ -423,6 +423,9 @@ export default function ThessVolt() {
                   Κατεβάστε το PDF
                 </a>
               </Button>
+              <a href="/timokatalogos" className="block mt-4 text-sm text-yellow-400 underline hover:text-yellow-300">
+                Δείτε τις τιμές online
+              </a>
             </div>
           </section>
 
