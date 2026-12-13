@@ -137,6 +137,12 @@ const stats = [
   { value: "100%", label: "Πιστοποιημένοι τεχνικοί" },
 ];
 
+function trackLead(channel: string, service: string) {
+  const w = window as unknown as { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event: "generate_lead", lead_channel: channel, lead_service: service });
+}
+
 export default function ThessVolt() {
   const [flipped, setFlipped] = useState(Array(services.length).fill(false));
   const [name, setName] = useState("");
@@ -578,6 +584,7 @@ export default function ThessVolt() {
                         label: "WhatsApp",
                         action: () => {
                           if (!name || !phone || !service) { alert("Παρακαλώ συμπληρώστε όνομα, τηλέφωνο και υπηρεσία."); return; }
+                          trackLead("WhatsApp", service);
                           const msg = `Γεια σας! Θα ήθελα να κλείσω ραντεβού.\n\n👤 Όνομα: ${name}\n📞 Τηλέφωνο: ${phone}\n⚡ Υπηρεσία: ${service}\n📅 Ημερομηνία: ${date || "–"}\n⏰ Ώρα: ${time || "–"}`;
                           window.open(`https://wa.me/306982752398?text=${encodeURIComponent(msg)}`, "_blank");
                         },
@@ -586,6 +593,7 @@ export default function ThessVolt() {
                         label: "Viber",
                         action: () => {
                           if (!name || !phone || !service) { alert("Παρακαλώ συμπληρώστε όνομα, τηλέφωνο και υπηρεσία."); return; }
+                          trackLead("Viber", service);
                           window.open("viber://chat?number=+306982752398", "_blank");
                         },
                       },
@@ -593,6 +601,7 @@ export default function ThessVolt() {
                         label: "Email",
                         action: () => {
                           if (!name || !phone || !service) { alert("Παρακαλώ συμπληρώστε όνομα, τηλέφωνο και υπηρεσία."); return; }
+                          trackLead("Email", service);
                           const subject = "Ραντεβού ThessVolt";
                           const body = `Γεια σας! Θα ήθελα να κλείσω ραντεβού.\n\n👤 Όνομα: ${name}\n📞 Τηλέφωνο: ${phone}\n⚡ Υπηρεσία: ${service}\n📅 Ημερομηνία: ${date || "–"}\n⏰ Ώρα: ${time || "–"}`;
                           window.open(`mailto:thessvolt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank");
