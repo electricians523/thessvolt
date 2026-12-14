@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const STORAGE_KEY = "tv_consent";
 
@@ -23,6 +24,9 @@ function updateConsent(value: ConsentValue) {
 
 export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
+  // Let people read the privacy policy without the dialog covering it
+  const onPolicyPage = pathname?.startsWith("/privacy-policy");
 
   useEffect(() => {
     try {
@@ -31,6 +35,18 @@ export default function CookieConsentBanner() {
       setVisible(true);
     }
   }, []);
+
+  const show = visible && !onPolicyPage;
+
+  // Stop the page behind the dialog from scrolling until a choice is made
+  useEffect(() => {
+    if (!show) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [show]);
 
   const choose = (value: ConsentValue) => {
     try {
@@ -42,32 +58,39 @@ export default function CookieConsentBanner() {
     setVisible(false);
   };
 
-  if (!visible) return null;
+  if (!show) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-label="Ρυθμίσεις cookies"
-      className="fixed bottom-0 inset-x-0 z-[60] bg-[#022a30] border-t border-yellow-400/30 text-white px-4 py-4 sm:px-6 shadow-2xl"
-    >
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center gap-4">
-        <p className="text-sm text-gray-300 flex-1 text-center sm:text-left">
-          Χρησιμοποιούμε cookies για στατιστικά επισκεψιμότητας και για τη μέτρηση των
-          διαφημίσεών μας. Μπορείτε να τα αποδεχτείτε ή να τα απορρίψετε.{" "}
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cookie-title"
+        className="w-full max-w-md bg-[#022a30] border border-yellow-400/30 rounded-2xl shadow-2xl p-6 text-white text-center"
+      >
+        <p className="text-3xl mb-3" aria-hidden="true">🍪</p>
+        <h2 id="cookie-title" className="text-lg font-bold mb-2">
+          Πριν συνεχίσετε
+        </h2>
+        <p className="text-sm text-gray-300 mb-6 leading-relaxed">
+          Χρησιμοποιούμε cookies για στατιστικά επισκεψιμότητας και για να βελτιώνουμε
+          τις υπηρεσίες και τις διαφημίσεις μας. Επιλέξτε αν τα αποδέχεστε.{" "}
           <a href="/privacy-policy" className="text-yellow-400 underline">
             Μάθετε περισσότερα
           </a>
         </p>
-        <div className="flex gap-2 flex-shrink-0">
+        <div className="grid grid-cols-2 gap-3">
           <button
+            type="button"
             onClick={() => choose("denied")}
-            className="border border-white/25 hover:bg-white/10 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-all"
+            className="border border-white/30 hover:bg-white/10 text-white font-semibold py-3 rounded-xl text-sm transition-all"
           >
             Απόρριψη
           </button>
           <button
+            type="button"
             onClick={() => choose("granted")}
-            className="bg-yellow-400 hover:bg-yellow-300 text-[#033941] font-bold px-5 py-2.5 rounded-xl text-sm transition-all"
+            className="bg-yellow-400 hover:bg-yellow-300 text-[#033941] font-bold py-3 rounded-xl text-sm transition-all"
           >
             Αποδοχή
           </button>
