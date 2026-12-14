@@ -19,6 +19,8 @@ import {
   Star,
   ArrowRight,
   Video,
+  Menu,
+  X,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -143,6 +145,13 @@ function trackLead(channel: string, service: string) {
   w.dataLayer.push({ event: "generate_lead", lead_channel: channel, lead_service: service });
 }
 
+const featuredLinks = [
+  { label: "Πιστοποιητικό ΔΕΗ (ΥΔΕ)", short: "Πιστοποιητικό ΔΕΗ", href: "/pistopoiitiko-dei" },
+  { label: "Σταθμοί Φόρτισης EV", short: "Φόρτιση EV", href: "/ev-charging" },
+  { label: "Θυροτηλέφωνα & Θυροτηλεοράσεις", short: "Θυροτηλέφωνα", href: "/thyrotilefona" },
+  { label: "Ενδεικτικές Τιμές", short: "Τιμές", href: "/timokatalogos" },
+];
+
 export default function ThessVolt() {
   const [flipped, setFlipped] = useState(Array(services.length).fill(false));
   const [name, setName] = useState("");
@@ -150,6 +159,20 @@ export default function ThessVolt() {
   const [service, setService] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const scrollToId = (id: string) => {
+    setMenuOpen(false);
+    // wait for the menu overlay to close before scrolling
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
+
+  const openService = (index: number) => {
+    setFlipped((prev) => prev.map((v, i) => (i === index ? true : v)));
+    scrollToId(`service-${index}`);
+  };
 
   const toggleCard = (index: number) => {
     setFlipped((prev) => {
@@ -189,8 +212,97 @@ export default function ThessVolt() {
         </div>
 
         <div className="relative z-10">
+          {/* ── ΜΕΝΟΥ ΥΠΗΡΕΣΙΩΝ ── */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Άνοιγμα μενού υπηρεσιών"
+            className="fixed top-4 left-4 z-50 flex items-center gap-2 bg-[#022a30]/90 backdrop-blur border border-yellow-400/40 text-yellow-400 font-semibold rounded-full shadow-lg px-4 py-2.5 hover:bg-[#044f5a] transition-all"
+          >
+            <Menu className="w-5 h-5" />
+            <span className="text-sm">Υπηρεσίες</span>
+          </button>
+
+          {menuOpen && (
+            <div
+              className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm"
+              onClick={() => setMenuOpen(false)}
+            >
+              <nav
+                aria-label="Υπηρεσίες"
+                onClick={(e) => e.stopPropagation()}
+                className="absolute left-0 top-0 h-full w-[85%] max-w-sm bg-[#022a30] border-r border-white/10 overflow-y-auto p-5"
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <p className="text-yellow-400 font-bold tracking-widest">ΥΠΗΡΕΣΙΕΣ</p>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="Κλείσιμο μενού"
+                    className="p-2 rounded-full hover:bg-white/10"
+                  >
+                    <X className="w-5 h-5 text-white" />
+                  </button>
+                </div>
+
+                <ul className="space-y-2 mb-6">
+                  {featuredLinks.map((l) => (
+                    <li key={l.href}>
+                      <a
+                        href={l.href}
+                        className="flex items-center justify-between bg-yellow-400/10 border border-yellow-400/30 rounded-xl px-4 py-3 text-white font-semibold hover:bg-yellow-400/20"
+                      >
+                        {l.label}
+                        <ArrowRight className="w-4 h-4 text-yellow-400" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">Όλες οι εργασίες</p>
+                <ul className="space-y-1 mb-6">
+                  {services.map((sv, i) => (
+                    <li key={sv.title}>
+                      <button
+                        type="button"
+                        onClick={() => openService(i)}
+                        className="w-full flex items-center gap-3 text-left px-3 py-2.5 rounded-lg text-gray-200 hover:bg-white/5"
+                      >
+                        {sv.icon}
+                        <span className="text-sm">{sv.title}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => scrollToId("rantevou")}
+                    className="w-full bg-yellow-400 text-[#033941] font-bold rounded-xl py-3"
+                  >
+                    Κλείστε Ραντεβού
+                  </button>
+                  <a
+                    href="tel:+306982752398"
+                    className="w-full flex items-center justify-center gap-2 border border-white/20 text-white font-semibold rounded-xl py-3"
+                  >
+                    <Phone className="w-4 h-4" />
+                    698 275 2398
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => scrollToId("epikoinonia")}
+                    className="w-full text-sm text-gray-400 underline py-2"
+                  >
+                    Επικοινωνία
+                  </button>
+                </div>
+              </nav>
+            </div>
+          )}
           {/* ── HEADER ── */}
-          <header className="px-6 py-5 border-b border-white/10 relative">
+          <header className="px-6 pt-16 pb-5 sm:py-5 border-b border-white/10 relative">
             <a
               id="call-button-header"
               href="tel:+306982752398"
@@ -263,6 +375,26 @@ export default function ThessVolt() {
                   WhatsApp
                 </a>
               </div>
+
+              {/* Γρήγορη πρόσβαση στις υπηρεσίες */}
+              <div className="mt-8 flex flex-wrap justify-center gap-2">
+                {featuredLinks.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="text-sm px-4 py-2 rounded-full bg-white/5 border border-white/15 text-gray-200 hover:border-yellow-400/50 hover:text-yellow-300 transition-colors"
+                  >
+                    {l.short}
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => scrollToId("ypiresies")}
+                  className="text-sm px-4 py-2 rounded-full bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 hover:bg-yellow-400/25 transition-colors"
+                >
+                  Όλες οι υπηρεσίες ↓
+                </button>
+              </div>
             </motion.div>
           </section>
 
@@ -279,7 +411,7 @@ export default function ThessVolt() {
           </section>
 
           {/* ── SERVICES ── */}
-          <section className="py-12 px-4 sm:px-6">
+          <section id="ypiresies" className="py-12 px-4 sm:px-6 scroll-mt-20">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold text-yellow-400 mb-2">
                 Οι Υπηρεσίες μας
@@ -291,7 +423,7 @@ export default function ThessVolt() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
               {services.map((serviceItem, index) => (
-                <div key={serviceItem.title} className="perspective h-[280px]">
+                <div key={serviceItem.title} id={`service-${index}`} className="perspective h-[280px] scroll-mt-24">
                   <motion.div
                     onClick={() => toggleCard(index)}
                     animate={{ rotateY: flipped[index] ? 180 : 0 }}
@@ -435,7 +567,7 @@ export default function ThessVolt() {
           </section>
 
           {/* ── ΕΠΙΚΟΙΝΩΝΙΑ ── */}
-          <section className="mx-4 sm:mx-6 my-10 rounded-2xl bg-white text-[#033941] py-12 px-6 text-center">
+          <section id="epikoinonia" className="scroll-mt-20 mx-4 sm:mx-6 my-10 rounded-2xl bg-white text-[#033941] py-12 px-6 text-center">
             <h2 className="text-2xl font-bold mb-1">Επικοινωνήστε μαζί μας</h2>
             <p className="text-gray-500 text-sm mb-8">Είμαστε διαθέσιμοι για κάθε ερώτηση ή ραντεβού</p>
             <div className="flex flex-col items-center gap-3 mb-8">
@@ -473,7 +605,7 @@ export default function ThessVolt() {
           </section>
 
           {/* ── ΡΑΝΤΕΒΟΥ ── */}
-          <section className="border-t border-white/10 py-16 px-4 sm:px-6">
+          <section id="rantevou" className="scroll-mt-20 border-t border-white/10 py-16 px-4 sm:px-6">
             <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
 
               {/* Αριστερά — κείμενο */}
