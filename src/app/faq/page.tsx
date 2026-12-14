@@ -93,6 +93,13 @@ export default function FAQPage() {
             <Phone className="w-4 h-4" />
             <span>+30 698 275 2398</span>
           </a>
+          <a
+            href="tel:+306981149233"
+            className="hidden sm:flex fixed top-[4.5rem] right-4 z-50 bg-[#022a30]/90 backdrop-blur border border-yellow-400/50 text-yellow-400 font-semibold rounded-full shadow-lg hover:bg-[#044f5a] transition-all items-center justify-center gap-2 px-4 py-2 text-sm"
+          >
+            <Phone className="w-4 h-4" />
+            <span>+30 698 114 9233</span>
+          </a>
 
           <div className="flex flex-col items-center gap-2">
             <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
@@ -100,9 +107,9 @@ export default function FAQPage() {
               <span className="text-3xl font-bold tracking-widest text-yellow-400">THESSVOLT</span>
             </Link>
             <div className="sm:hidden">
-              <a href="tel:+306982752398" className="inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm mt-1">
+              <span className="flex flex-col items-center gap-1"><a href="tel:+306982752398" className="inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm mt-1">
                 <Phone className="w-4 h-4" /> +30 698 275 2398
-              </a>
+              </a><a href="tel:+306981149233" className="inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm mt-1"><Phone className="w-4 h-4" /> +30 698 114 9233</a></span>
             </div>
           </div>
 
